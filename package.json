@@ -1,0 +1,60 @@
+{
+  "name": "claude-code-desktop-workbench",
+  "version": "0.1.0",
+  "description": "A macOS-first Codex-like desktop workbench backed by local Claude Code.",
+  "main": "out/main/index.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build:icon": "node scripts/generate-icon.mjs",
+    "build": "npm run typecheck && electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run tests/*.test.ts",
+    "test:ui": "playwright test",
+    "package:mac": "npm run build:icon && npm run build && electron-builder --mac --dir --config.mac.identity=null --config.npmRebuild=false"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "latest",
+    "@monaco-editor/react": "latest",
+    "@xterm/addon-fit": "latest",
+    "@xterm/xterm": "latest",
+    "chokidar": "latest",
+    "diff": "latest",
+    "electron-store": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "simple-git": "latest"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@types/diff": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "^5.1.2",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "electron-vite": "^5.0.0",
+    "typescript": "latest",
+    "vite": "^7.3.5",
+    "vitest": "latest"
+  },
+  "build": {
+    "appId": "local.claude-code-workbench",
+    "productName": "Claude Code Workbench",
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}
